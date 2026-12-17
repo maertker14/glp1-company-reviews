@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://maertker14.github.io/glp1-company-reviews/sitemap.xml
+Sitemap: https://glp1companyreviews.com/sitemap.xml
