@@ -1,6 +1,6 @@
 import { providers } from './providers'
 
-export const SITE_URL = 'https://glp1companyreviews.com'
+export const SITE_URL = 'https://maertker14.github.io/glp1-company-reviews'
 export const SITE_NAME = 'GLP-1 Company Reviews'
 
 export interface PageMeta {

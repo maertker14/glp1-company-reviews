@@ -19,8 +19,8 @@ const githubPagesPreview: Plugin = {
 }
 
 export default defineConfig(({ command, isPreview }) => ({
-  // Custom domain (glp1companyreviews.com) serves from the root.
-  base: '/',
+  // Project site on maertker14.github.io/glp1-company-reviews/
+  base: '/glp1-company-reviews/',
   // Preview serves the prerendered files; dev keeps the SPA fallback.
   appType: command === 'serve' && !isPreview ? 'spa' : 'mpa',
   plugins: [react(), githubPagesPreview],
