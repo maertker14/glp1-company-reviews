@@ -15,7 +15,7 @@ export default function ProviderDetail() {
           <Link className="back" to="/#compare">← All providers</Link>
           <h1>{p.name}</h1>
           <p className="hero-text"><strong>Best fit for:</strong> {p.bestFit}</p>
-          <Checked />
+          <Checked at={p.checkedAt} />
         </div>
       </header>
       <div className="wrap detail-grid">
@@ -48,7 +48,7 @@ export default function ProviderDetail() {
           </dl>
           <h2>Official sources</h2>
           <SourceLinks sources={p.sources} provider={p.name} />
-          <Checked />
+          <Checked at={p.checkedAt} />
         </aside>
       </div>
     </article>

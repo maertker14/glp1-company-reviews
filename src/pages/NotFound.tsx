@@ -7,7 +7,7 @@ export default function NotFound() {
         <p className="kicker">Error 404</p>
         <h1>Page not found</h1>
         <p className="hero-text">That address does not match anything on this site.</p>
-        <Link className="button" to="/#compare">Compare 5 providers</Link>
+        <Link className="button" to="/#compare">Back to the comparison</Link>
       </div>
     </div>
   )

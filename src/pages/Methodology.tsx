@@ -19,10 +19,8 @@ export default function Methodology() {
         <p>If our sources do not support a field, we show “{VERIFY}” instead of guessing. “Best fit for” is our editorial summary of a program’s structure, not a medical recommendation.</p>
         <h2>Verification date</h2>
         <p>Current data: <strong>{CHECKED_LABEL}</strong>. Prices, offers and availability can change at any time. Confirm on the provider’s site before you buy.</p>
-        <h2>No paid placement</h2>
-        <p>No provider paid for inclusion or placement at launch.</p>
         <h2>No ranking score</h2>
-        <p>We do not assign stars, scores, awards or numeric ranks. Page order is fixed and does not indicate quality, safety or effectiveness.</p>
+        <p>We do not assign stars, scores, awards, or numeric ranks. One card is marked as an editorial recommendation. That mark is not a claim of safety or effectiveness, and the order of the other profiles is fixed.</p>
         <h2>Correction policy</h2>
         <p>When we learn that something is wrong or out of date, we re-check the official source, correct the entry and update its check date. If a claim cannot be confirmed, we replace it with “{VERIFY}”.</p>
         <h2>What we do not verify</h2>

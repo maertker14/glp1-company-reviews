@@ -33,7 +33,7 @@ Routing uses `BrowserRouter`. Each route is prerendered to its own `.html` file,
 3. Update `CHECKED_AT` and `CHECKED_LABEL`. Only do this after **every** provider has been re-checked.
 4. Run `npm run lint && npm run build && npm run preview` and review the pages.
 
-Page titles, sitemap and JSON-LD follow the data automatically. Also check the "5" in the home hero and copy if you add or remove a provider, and regenerate `public/social-share.png` if you edit `social-share.svg`.
+Page titles, sitemap and JSON-LD follow the data automatically. The home hero uses the provider count from `providers`. Set `recommended: true` on only one provider. Regenerate `public/social-share.png` if you edit `social-share.svg`.
 
 ## Source-check checklist
 
@@ -45,7 +45,7 @@ Page titles, sitemap and JSON-LD follow the data automatically. Also check the "
 - [ ] State availability and support model
 - [ ] Source links resolve (some providers block automated checks; open them in a browser)
 - [ ] Qualifiers present: "from", "if prescribed", "may", "offer terms apply"
-- [ ] No claims of superior safety or effectiveness; no scores or rankings
+- [ ] No claims of superior safety or effectiveness; no star scores. Beema Health stays the editorial recommendation unless that pick changes.
 
 ## Deployment (GitHub Pages)
 

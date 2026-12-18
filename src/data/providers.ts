@@ -39,9 +39,62 @@ export interface Provider {
   careFeatures: CareFeature[]
   standsOut: string[]
   watchFor: string[]
+  /** Editorial pick. Only one provider should set this. The card is highlighted. */
+  recommended?: boolean
 }
 
 export const providers: Provider[] = [
+  {
+    slug: 'beema-health',
+    name: 'Beema Health',
+    checkedAt: '2026-12-17',
+    sources: [
+      { label: 'Beema Health weight loss', url: 'https://beemahealth.com/weight-loss/' },
+      { label: 'Beema Health semaglutide pricing', url: 'https://beemahealth.com/semaglutide/' },
+      { label: 'Beema Health tirzepatide pricing', url: 'https://beemahealth.com/tirzepatide/' },
+      { label: 'Beema Health FAQ', url: 'https://beemahealth.com/faq/' },
+    ],
+    bestFit: 'Consumers who want one cash-pay price for clinician-reviewed compounded GLP-1 care, with supplies and shipping included and no membership fee.',
+    pricingSummary:
+      'No membership fee. Compounded semaglutide from $199/month, or $99/month on a 3-month holiday plan through January 15, if prescribed. Compounded tirzepatide maintenance from $297/month, or $197/month on the 3-month holiday plan. The price includes clinician care, medication, supplies, and expedited shipping.',
+    pricingDetails: [
+      'No separate membership or platform fee.',
+      'Compounded semaglutide: $199/month. A 3-month plan is $597, or $297 ($99/month) with holiday code BeemaHealth300offSema3M through January 15.',
+      'Longer semaglutide plans: $165.67/month for 6 months, or $155.75/month annually.',
+      'Compounded tirzepatide starter for patients new to GLP-1 medication: $597 for 3 months ($199/month) covering doses 2.5 mg, then 5 mg, then 7.5 mg, if prescribed.',
+      'Tirzepatide maintenance after that starter: $297/month, $263.67/month on a 3-month plan, $249.50/month on 6 months, or $232.33/month annually.',
+      'Holiday code BeemaHealth200offTirz3M takes the 3-month tirzepatide maintenance plan from $791 to $591 ($197/month) through January 15.',
+      'Holiday codes are one-time, once per patient, and cannot be combined with other offers.',
+      'The listed rate includes provider care, medication, supplies such as syringes and alcohol pads, and expedited shipping.',
+      'Dose changes within the same medication do not change the monthly price.',
+      'Intake is free. You are not charged if you are not prescribed. A prescription is not guaranteed.',
+    ],
+    membership: {
+      summary: 'None. Clinician care, medication, supplies, and shipping are one cash-pay price.',
+      charged: false,
+    },
+    medicationPathways: {
+      types: ['compounded'],
+      summary: 'Compounded semaglutide and compounded tirzepatide. Beema does not sell FDA-approved branded GLP-1 products. Compounded medications are not FDA-approved.',
+    },
+    insuranceSupport: { category: 'cash', summary: 'Cash-pay only. No insurance pathway is listed.' },
+    careModel:
+      'You complete an online intake at no charge. A licensed clinician reviews your history and decides whether compounded treatment is appropriate. If prescribed, follow-up is part of the plan. Clinical care is through Arora Health & Aesthetics, and the assigned clinician can vary by state. Evaluation is available in all 50 U.S. states.',
+    careFeatures: ['clinician', 'included'],
+    standsOut: [
+      'No membership fee. The listed price includes clinician care, medication, supplies, and expedited shipping, if prescribed.',
+      'The monthly rate does not change when the dose changes within the same medication.',
+      'Intake is free, and you are not charged if a clinician does not prescribe.',
+      'Licensed clinicians can evaluate adults in all 50 U.S. states.',
+    ],
+    watchFor: [
+      'Compounded semaglutide and compounded tirzepatide are not FDA-approved and are not the same as branded Wegovy or Zepbound.',
+      'This is cash-pay only. Insurance is not part of the listed pathway.',
+      'Holiday prices are one-time codes through January 15 and cannot be combined with other offers.',
+      'A prescription is not guaranteed, and availability depends on clinical review and pharmacy fulfillment.',
+    ],
+    recommended: true,
+  },
   {
     slug: 'ro',
     name: 'Ro Body',
@@ -195,3 +248,10 @@ export const providers: Provider[] = [
 
 export const pathwayLabel = (types: Pathway[]) =>
   types.length === 2 ? 'Compounded and FDA-approved brand' : types[0] === 'compounded' ? 'Compounded (not FDA-approved)' : 'FDA-approved brand'
+
+const MONTHS = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.']
+
+export const checkedLabelFor = (iso: string) => {
+  const [year, month, day] = iso.split('-').map(Number)
+  return `Checked ${MONTHS[month - 1]} ${day}, ${year}`
+}

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Compare from '../components/Compare'
-import { CHECKED_LABEL } from '../data/providers'
+import { CHECKED_LABEL, providers } from '../data/providers'
+import { SITE_NAME } from '../data/site'
 
 const terms = [
   ['Membership fee', 'A recurring charge for access to the program or platform. It often does not include medication.'],
@@ -18,17 +19,17 @@ export default function Home() {
         <div className="wrap hero-grid">
           <div>
             <p className="kicker">Consumer research · United States</p>
-            <h1>Compare <span className="nowrap">GLP-1</span> care without the guesswork.</h1>
+            <h1>{SITE_NAME}</h1>
             <p className="hero-text">
               Telehealth programs price care very differently. We lay out fees, medication type, insurance help, care model and
               tradeoffs from public sources, so you know what to ask before you pay.
             </p>
-            <Link className="button" to="/#compare">Compare 5 providers</Link>
+            <Link className="button" to="/#compare">Compare {providers.length} providers</Link>
           </div>
           <dl className="hero-facts">
-            <div><dt>Providers profiled</dt><dd>5</dd></div>
+            <div><dt>Providers profiled</dt><dd>{providers.length}</dd></div>
             <div><dt>Scores or rankings</dt><dd>None</dd></div>
-            <div><dt>Paid placements at launch</dt><dd>None</dd></div>
+            <div><dt>Paid placements</dt><dd>None</dd></div>
             <div><dt>Source status</dt><dd>{CHECKED_LABEL}</dd></div>
           </dl>
         </div>

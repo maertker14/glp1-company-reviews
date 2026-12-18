@@ -57,7 +57,7 @@ main:focus, section:focus { outline: none; }
 
 .button { display: inline-block; background: var(--accent); color: var(--ink); border: 2px solid var(--accent); padding: .75rem 1.35rem; font-weight: 700; text-decoration: none; border-radius: 3px; }
 .button:hover { background: #ff9880; color: var(--ink); }
-.button-outline { background: transparent; border-color: var(--evergreen); padding-block: .45rem; }
+.button-outline { background: transparent; border-color: var(--evergreen); color: var(--ink); padding-block: .45rem; }
 .button-outline:hover { background: var(--evergreen); color: var(--paper); }
 
 .section { padding-block: clamp(3rem, 7vw, 5.5rem); }
@@ -81,8 +81,10 @@ fieldset { border: 0; padding: 0; margin: 1.25rem 0 0; display: flex; flex-wrap:
 .note { font-size: .875rem; color: var(--muted); margin: .75rem 0 0; }
 .empty { padding: 2rem; border: 1px dashed var(--muted); text-align: center; }
 
+.badge { display: inline-block; background: var(--accent); color: var(--ink); font: 800 .75rem/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; padding: .28rem .55rem; margin: 0 0 .75rem; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .card { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 1.4rem; display: flex; flex-direction: column; align-items: stretch; }
+.card-recommended { border-top-color: var(--accent); background: #fff6f3; }
 .card h3 a { color: var(--ink); text-decoration: none; }
 .card h3 a:hover { color: var(--accent-ink); text-decoration: underline; }
 .best-fit { background: var(--tint); padding: .85rem 1rem; }

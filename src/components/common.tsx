@@ -1,7 +1,7 @@
-import { CHECKED_LABEL, type Source } from '../data/providers'
+import { CHECKED_LABEL, checkedLabelFor, type Source } from '../data/providers'
 
-export function Checked() {
-  return <span className="checked">{CHECKED_LABEL}</span>
+export function Checked({ at }: { at?: string }) {
+  return <span className="checked">{at ? checkedLabelFor(at) : CHECKED_LABEL}</span>
 }
 
 export function SourceLinks({ sources, provider }: { sources: Source[]; provider: string }) {

@@ -14,7 +14,7 @@ export const pages: PageMeta[] = [
     path: '/',
     title: 'GLP-1 Company Reviews: Compare Telehealth GLP-1 Programs',
     description:
-      'Compare five U.S. telehealth GLP-1 programs on price structure, compounded vs. FDA-approved medication, insurance support, care model and tradeoffs.',
+      'Compare U.S. telehealth GLP-1 programs on price structure, compounded vs. FDA-approved medication, insurance support, care model and tradeoffs.',
   },
   {
     path: '/methodology',

@@ -28,7 +28,8 @@ function Select<K extends 'pathway' | 'insurance' | 'fee'>(props: {
 
 function ProviderCard({ p }: { p: Provider }) {
   return (
-    <article className="card">
+    <article className={p.recommended ? 'card card-recommended' : 'card'}>
+      {p.recommended && <p className="badge">Our recommendation</p>}
       <h3>
         <Link to={`/providers/${p.slug}`}>{p.name}</Link>
       </h3>
@@ -47,7 +48,7 @@ function ProviderCard({ p }: { p: Provider }) {
         <Link className="button button-outline" to={`/providers/${p.slug}`}>
           View details<span className="sr-only"> for {p.name}</span>
         </Link>
-        <Checked />
+        <Checked at={p.checkedAt} />
         <SourceLinks sources={p.sources} provider={p.name} />
       </div>
     </article>
@@ -85,7 +86,7 @@ function ComparisonTable({ list }: { list: Provider[] }) {
               <td>{careSummary(p)}</td>
               <td>
                 <SourceLinks sources={p.sources} provider={p.name} />
-                <Checked />
+                <Checked at={p.checkedAt} />
               </td>
             </tr>
           ))}
@@ -106,9 +107,9 @@ export default function Compare() {
     <section id="compare" className="section" aria-labelledby="compare-title" tabIndex={-1}>
       <div className="wrap">
         <p className="kicker">The comparison</p>
-        <h2 id="compare-title">Five providers, side by side</h2>
+        <h2 id="compare-title">{providers.length} providers, side by side</h2>
         <p className="lede">
-          Listed in a fixed page order, not ranked. We assign no scores.
+          Listed in a fixed order, not ranked. We assign no scores. One profile is highlighted.
         </p>
 
         <form className="filters" role="search" aria-label="Filter providers" onSubmit={(e) => e.preventDefault()}>
